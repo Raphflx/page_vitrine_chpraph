@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maquette B — Topologie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Martian+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --raised: #e8ecf2;
+      --line: rgba(17, 24, 39, 0.09);
+      --line-strong: rgba(17, 24, 39, 0.16);
+      --text: #111827;
+      --text-2: #4b5565;
+      --text-3: #6b7487;
+      --accent: #1f5fd1;      /* bleu « câble » */
+      --accent-soft: #dfe8fa;
+      --wire: #b9c3d3;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Schibsted Grotesk', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    @media (min-width: 768px) { .wrap { padding: 0 40px; } }
+    .meta { font-family: 'Martian Mono', monospace; font-size: 11px; color: var(--text-3); }
+
+    .nav { height: 64px; display: flex; align-items: center; }
+    .nav .wrap { display: flex; align-items: center; width: 100%; gap: 24px; }
+    .logo { font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .logo-node { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); }
+    .nav ul { display: none; margin-left: auto; gap: 28px; font-size: 15px; color: var(--text-2); }
+    .nav ul a:hover { color: var(--text); }
+    .menu { margin-left: auto; height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--card); font: inherit; font-size: 14px; }
+    @media (min-width: 768px) { .nav ul { display: flex; } .menu { display: none; } }
+
+    /* Hero split */
+    .hero { padding: 48px 0 80px; }
+    .hero .wrap { display: grid; gap: 48px; align-items: center; }
+    @media (min-width: 960px) { .hero { padding: 64px 0 112px; } .hero .wrap { grid-template-columns: 1fr 1.1fr; } }
+    .hero h1 { font-size: clamp(34px, 4vw, 50px); font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; }
+    .hero p { margin-top: 20px; font-size: 18px; color: var(--text-2); max-width: 46ch; }
+    .actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { height: 44px; padding: 0 20px; display: inline-flex; align-items: center; border-radius: 10px; font-weight: 500; transition: background-color .15s var(--ease); }
+    .btn--primary { background: var(--text); color: #fff; }
+    .btn--primary:hover { background: #263043; }
+    .btn--ghost { border: 1px solid var(--line-strong); background: var(--card); }
+    .btn--ghost:hover { background: var(--raised); }
+
+    /* Le moment : schéma de topologie */
+    .topo { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 12px 32px rgba(17,24,39,.06); }
+    .topo-head { display: flex; justify-content: space-between; padding: 4px 4px 12px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+    .topo svg { width: 100%; height: auto; display: block; }
+    .topo .wire { stroke: var(--wire); stroke-width: 1.5; fill: none; }
+    .topo .wire--live { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 4 6; }
+    .topo .node rect { fill: var(--card); stroke: var(--line-strong); }
+    .topo .node text { font-family: 'Schibsted Grotesk', sans-serif; font-size: 13px; fill: var(--text); }
+    .topo .node .sub { font-family: 'Martian Mono', monospace; font-size: 9px; fill: var(--text-3); }
+    .topo .core rect { fill: var(--text); stroke: none; }
+    .topo .core text { fill: #fff; }
+    .topo .core .sub { fill: #aab3c3; }
+    .topo .proj rect { fill: var(--accent-soft); stroke: var(--accent); }
+    .topo .proj text { fill: #163f8c; }
+    .topo .dot { fill: var(--accent); }
+    @media (prefers-reduced-motion: no-preference) {
+      .topo .wire--live { animation: flow 1.6s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -20; } }
+    }
+
+    section { padding: 80px 0; }
+    @media (min-width: 768px) { section { padding: 112px 0; } }
+    .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+    .sec-head::before { content: ''; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); flex: none; }
+    .sec-head h2 { font-size: 32px; font-weight: 500; letter-spacing: -0.015em; }
+
+    /* Projets en rangées */
+    .project { display: grid; gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); align-items: center; }
+    .project:last-child { border-bottom: 1px solid var(--line); }
+    @media (min-width: 860px) { .project { grid-template-columns: 1.2fr 1fr; gap: 48px; padding: 32px 0; } }
+    .project-img { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; background: #0b0d14; }
+    .project-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }
+    .project:hover .project-img img { transform: scale(1.02); }
+    .project h3 { font-size: 26px; font-weight: 500; letter-spacing: -0.01em; }
+    .project p { margin-top: 8px; color: var(--text-2); font-size: 17px; max-width: 42ch; }
+    .tags { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tags li { font-size: 13px; padding: 4px 10px; border-radius: 6px; background: var(--raised); color: var(--text-2); }
+    .open { margin-top: 20px; display: inline-block; font-weight: 500; color: var(--accent); border-bottom: 1px solid currentColor; }
+
+    /* Compétences */
+    .skills { display: grid; gap: 16px; }
+    @media (min-width: 640px) { .skills { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1040px) { .skills { grid-template-columns: repeat(4, 1fr); } }
+    .skill { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    .skill h3 { font-size: 17px; font-weight: 500; margin-bottom: 4px; }
+    .skill .meta { display: block; margin-bottom: 16px; }
+    .skill li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--text-2); padding: 4px 0; }
+    .skill li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--wire); flex: none; }
+
+    /* À propos */
+    .about { display: grid; gap: 40px; }
+    @media (min-width: 900px) { .about { grid-template-columns: 280px 1fr; gap: 64px; align-items: start; } }
+    .portrait { border-radius: 16px; overflow: hidden; aspect-ratio: 1; max-width: 280px; border: 1px solid var(--line); }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; }
+    .about p { font-size: 19px; line-height: 1.7; color: var(--text-2); max-width: 62ch; }
+    .about p:first-of-type { color: var(--text); }
+    .about p + p { margin-top: 20px; }
+
+    /* Contact */
+    .contact-box { background: var(--text); color: #fff; border-radius: 20px; padding: 40px 24px; display: grid; gap: 32px; }
+    @media (min-width: 860px) { .contact-box { padding: 56px; grid-template-columns: 1fr auto; align-items: end; } }
+    .contact-box h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 500; line-height: 1.15; max-width: 18ch; }
+    .contact-box ul { display: grid; gap: 8px; }
+    .contact-box a { display: flex; gap: 24px; justify-content: space-between; padding: 12px 16px; border-radius: 10px; background: rgba(255,255,255,.06); transition: background-color .15s var(--ease); }
+    .contact-box a:hover { background: rgba(255,255,255,.12); }
+    .contact-box .meta { color: #aab3c3; align-self: center; }
+
+    footer { padding: 32px 0 48px; font-size: 13px; color: var(--text-3); }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="#"><span class="logo-node" aria-hidden="true"></span>chp.raph</a>
+      <ul>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#a-propos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="menu">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Raphaël Chappe, étudiant en réseaux et télécommunications</h1>
+          <p>Maquettes réseau, sécurisation d'infrastructures et développement. Voici ce que je construis et ce qui relie le tout.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="#projets">Voir les projets</a>
+            <a class="btn btn--ghost" href="#contact">Me contacter</a>
+          </div>
+        </div>
+
+        <figure class="topo" aria-label="Schéma reliant mes compétences à mes projets">
+          <div class="topo-head"><span class="meta">topologie.svg</span><span class="meta">6 nœuds · 7 liens</span></div>
+          <svg viewBox="0 0 560 340" role="img" aria-hidden="true">
+            <!-- liens -->
+            <path class="wire" d="M280 170 L110 70"/>
+            <path class="wire" d="M280 170 L450 70"/>
+            <path class="wire" d="M280 170 L110 270"/>
+            <path class="wire" d="M280 170 L450 270"/>
+            <path class="wire wire--live" d="M110 270 C 180 320, 380 320, 450 270"/>
+            <path class="wire wire--live" d="M110 70 C 60 150, 60 200, 110 270"/>
+            <path class="wire wire--live" d="M450 70 C 500 150, 500 200, 450 270"/>
+            <!-- nœuds -->
+            <g class="node core"><rect x="205" y="146" width="150" height="48" rx="10"/><text x="280" y="167" text-anchor="middle">Raphaël Chappe</text><text class="sub" x="280" y="182" text-anchor="middle">R&amp;T</text></g>
+            <g class="node"><rect x="40" y="46" width="140" height="48" rx="10"/><text x="110" y="67" text-anchor="middle">Réseaux</text><text class="sub" x="110" y="82" text-anchor="middle">VLAN · VPN · Cisco</text></g>
+            <g class="node"><rect x="380" y="46" width="140" height="48" rx="10"/><text x="450" y="67" text-anchor="middle">Programmation</text><text class="sub" x="450" y="82" text-anchor="middle">Python · JS · C#</text></g>
+            <g class="node proj"><rect x="40" y="246" width="140" height="48" rx="10"/><text x="110" y="267" text-anchor="middle">Socket Jump</text><text class="sub" x="110" y="282" text-anchor="middle">Godot</text></g>
+            <g class="node proj"><rect x="380" y="246" width="140" height="48" rx="10"/><text x="450" y="267" text-anchor="middle">F1 Tracker</text><text class="sub" x="450" y="282" text-anchor="middle">Python · PHP</text></g>
+            <circle class="dot" cx="280" cy="170" r="0"/>
+          </svg>
+        </figure>
+      </div>
+    </div>
+
+    <section id="projets">
+      <div class="wrap">
+        <div class="sec-head"><h2>Projets</h2></div>
+        <article class="project">
+          <figure class="project-img"><img src="../assets/img/Socket_Jump.png" alt="Écran titre de Socket Jump"></figure>
+          <div>
+            <h3>Socket Jump</h3>
+            <p>Jeu réalisé sous Godot dans le cadre d'un projet universitaire, jouable directement dans le navigateur</p>
+            <ul class="tags"><li>Jeu</li><li>Godot</li><li>GDScript</li></ul>
+            <a class="open" href="#">Jouer à Socket Jump</a>
+          </div>
+        </article>
+        <article class="project">
+          <figure class="project-img"><img src="../assets/img/F1_Tracker.png" alt="Tableau de bord F1 Tracker"></figure>
+          <div>
+            <h3>F1 Tracker</h3>
+            <p>Suivi en temps réel des courses de F1, avec les données pertinentes de chaque session</p>
+            <ul class="tags"><li>Python</li><li>PHP</li><li>CSS</li><li>JS</li></ul>
+            <a class="open" href="#">Ouvrir F1 Tracker</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="competences">
+      <div class="wrap">
+        <div class="sec-head"><h2>Compétences</h2></div>
+        <div class="skills">
+          <div class="skill"><h3>Réseaux</h3><span class="meta">5 outils</span><ul><li>TCP / IP</li><li>VLAN et routage</li><li>Cisco, Stormshield</li><li>Wireshark</li><li>VPN, IPsec, SSL</li></ul></div>
+          <div class="skill"><h3>Systèmes</h3><span class="meta">5 outils</span><ul><li>Linux (Debian, Ubuntu)</li><li>Windows Server</li><li>Active Directory</li><li>Docker, Ansible, Vagrant</li><li>SSH, Bash, PowerShell</li></ul></div>
+          <div class="skill"><h3>Programmation</h3><span class="meta">4 outils</span><ul><li>Python, C#</li><li>HTML, CSS, JS</li><li>SQL</li><li>Node.js, Vercel</li></ul></div>
+          <div class="skill"><h3>Télécoms</h3><span class="meta">5 outils</span><ul><li>Architecture 4G / 5G</li><li>Fibre optique</li><li>VoIP, SIP</li><li>QoS</li><li>ADSL, Wi-Fi</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="a-propos">
+      <div class="wrap">
+        <div class="sec-head"><h2>À propos</h2></div>
+        <div class="about">
+          <figure class="portrait"><img src="../assets/img/Photo_CV.png" alt="Portrait de Raphaël Chappe"></figure>
+          <div>
+            <p>Passionné par les jeux vidéo et l'informatique depuis mon plus jeune âge, je cherche à comprendre les systèmes et le code qui se cachent derrière nos écrans. Le sport automobile est mon autre passion, et je l'allie volontiers à la programmation.</p>
+            <p>Pendant ma formation, j'ai conçu des maquettes réseau virtuelles et physiques, sécurisé des infrastructures, écrit des scripts d'automatisation en Python et développé des sites et des applications.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <h2>Une opportunité, une question, une idée ? Écrivez-moi</h2>
+          <ul>
+            <li><a href="#">E-mail <span class="meta">contact@chp.raph</span></a></li>
+            <li><a href="https://github.com/Raphflx">GitHub <span class="meta">Raphflx</span></a></li>
+            <li><a href="#">LinkedIn <span class="meta">raphaël-chappe</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">© 2026 Raphaël Chappe</div></footer>
+</body>
+</html>

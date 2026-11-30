@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maquette C — Paddock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #121314;          /* asphalte */
+      --deep: #0c0d0e;
+      --card: #1a1b1d;
+      --raised: #232527;
+      --line: rgba(240, 240, 238, 0.08);
+      --line-strong: rgba(240, 240, 238, 0.14);
+      --text: #f0f0ee;
+      --text-2: #a6a8ab;
+      --text-3: #84878b;
+      --accent: #e8443a;      /* rouge drapeau / feu de départ */
+      --kerb: #f0f0ee;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; font-size: 16px; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .cond { font-family: 'Barlow Condensed', sans-serif; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    @media (min-width: 768px) { .wrap { padding: 0 40px; } }
+
+    /* Bordure de piste : la signature */
+    .kerb { height: 6px; background: repeating-linear-gradient(90deg, var(--accent) 0 24px, var(--kerb) 24px 48px); }
+
+    .nav { height: 64px; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+    .nav .wrap { display: flex; align-items: center; gap: 24px; width: 100%; }
+    .logo { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 0.01em; }
+    .nav ul { display: none; margin-left: auto; gap: 4px; }
+    .nav ul a { display: block; padding: 6px 12px; border-radius: 8px; color: var(--text-2); font-weight: 500; transition: color .15s var(--ease), background-color .15s var(--ease); }
+    .nav ul a:hover { color: var(--text); background: var(--raised); }
+    .menu { margin-left: auto; height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--card); color: var(--text); font: inherit; }
+    @media (min-width: 768px) { .nav ul { display: flex; } .menu { display: none; } }
+
+    /* Hero */
+    .hero { padding: 56px 0 80px; }
+    .hero .wrap { display: grid; gap: 48px; align-items: center; }
+    @media (min-width: 960px) { .hero { padding: 96px 0 112px; } .hero .wrap { grid-template-columns: 1.1fr 1fr; gap: 64px; } }
+    .hero h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: clamp(56px, 10vw, 120px); line-height: .9; letter-spacing: -0.01em; }
+    .hero .role { margin-top: 24px; font-size: 20px; font-weight: 500; }
+    .hero p { margin-top: 12px; font-size: 17px; color: var(--text-2); max-width: 46ch; }
+    .actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { height: 44px; padding: 0 20px; display: inline-flex; align-items: center; border-radius: 8px; font-weight: 600; transition: background-color .15s var(--ease); }
+    .btn--primary { background: var(--accent); color: #1a0605; }
+    .btn--primary:hover { background: #f05a50; }
+    .btn--ghost { border: 1px solid var(--line-strong); background: var(--card); }
+    .btn--ghost:hover { background: var(--raised); }
+
+    /* Le moment : la tour de chronométrage */
+    .tower { background: var(--deep); border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 48px rgba(0,0,0,.45); font-variant-numeric: tabular-nums; }
+    .tower-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line); }
+    .tower-head .cond { font-size: 18px; font-weight: 600; }
+    .live { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+    .live::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .row { display: grid; grid-template-columns: 40px 4px 1fr auto; gap: 12px; align-items: center; height: 64px; padding: 0 20px; border-bottom: 1px solid var(--line); transition: background-color .15s var(--ease); }
+    .row:last-child { border-bottom: 0; }
+    a.row:hover { background: var(--card); }
+    .pos { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 600; color: var(--text-3); }
+    .bar { height: 24px; border-radius: 2px; background: var(--raised); }
+    .row--lead .bar { background: var(--accent); }
+    .row--lead .pos { color: var(--text); }
+    .name { font-weight: 600; font-size: 17px; }
+    .name small { display: block; font-weight: 400; font-size: 13px; color: var(--text-3); line-height: 1.2; }
+    .gap { font-family: 'Barlow Condensed', sans-serif; font-size: 17px; color: var(--text-2); }
+    .row--pit .name, .row--pit .gap { color: var(--text-3); }
+
+    section { padding: 80px 0; border-top: 1px solid var(--line); }
+    @media (min-width: 768px) { section { padding: 112px 0; } }
+    .sec-head { margin-bottom: 40px; }
+    .sec-head h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: clamp(40px, 6vw, 64px); line-height: 1; }
+
+    /* Projets */
+    .projects { display: grid; gap: 24px; }
+    @media (min-width: 900px) { .projects { grid-template-columns: 1.4fr 1fr; } }
+    .project { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; transition: border-color .15s var(--ease); }
+    .project:hover { border-color: var(--line-strong); }
+    .project-img { aspect-ratio: 16 / 10; background: var(--deep); }
+    .project-img img { width: 100%; height: 100%; object-fit: cover; }
+    .project-body { padding: 24px; display: grid; gap: 8px; }
+    .project .num { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; color: var(--accent); font-weight: 600; }
+    .project h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 600; line-height: 1; }
+    .project p { color: var(--text-2); }
+    .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .stack li { font-size: 13px; font-weight: 500; padding: 2px 10px; border-radius: 6px; background: var(--raised); color: var(--text-2); }
+
+    /* Compétences : secteurs */
+    .sectors { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    @media (min-width: 640px) { .sectors { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1040px) { .sectors { grid-template-columns: repeat(4, 1fr); } }
+    .sector { background: var(--card); padding: 24px; }
+    .sector-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid var(--raised); }
+    .sector:first-child .sector-top { border-bottom-color: var(--accent); }
+    .sector h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 600; }
+    .sector .s { font-family: 'Barlow Condensed', sans-serif; color: var(--text-3); font-size: 16px; }
+    .sector li { padding: 6px 0; color: var(--text-2); }
+
+    /* À propos */
+    .about { display: grid; gap: 40px; align-items: center; }
+    @media (min-width: 900px) { .about { grid-template-columns: 1fr 1.3fr; gap: 80px; } }
+    .portrait { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; max-width: 400px; position: relative; }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; }
+    .portrait::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: repeating-linear-gradient(90deg, var(--accent) 0 24px, var(--kerb) 24px 48px); }
+    .about p { font-size: 18px; color: var(--text-2); line-height: 1.75; max-width: 58ch; }
+    .about p + p { margin-top: 16px; }
+
+    /* Contact */
+    .contact { display: grid; gap: 40px; }
+    @media (min-width: 900px) { .contact { grid-template-columns: 1fr 1fr; align-items: end; } }
+    .contact-list a { display: flex; justify-content: space-between; align-items: center; height: 64px; border-bottom: 1px solid var(--line); font-size: 20px; font-weight: 500; transition: color .15s var(--ease); }
+    .contact-list li:first-child a { border-top: 1px solid var(--line); }
+    .contact-list a:hover { color: var(--accent); }
+    .contact-list span { font-size: 15px; color: var(--text-3); font-weight: 400; }
+
+    footer { padding: 32px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--text-3); }
+  </style>
+</head>
+<body>
+  <div class="kerb" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="#">chp.raph</a>
+      <ul>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#a-propos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="menu">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Raphaël<br>Chappe</h1>
+          <p class="role">Étudiant en réseaux et télécommunications</p>
+          <p>Infrastructures, sécurité et code. Et une passion pour le sport automobile, qui a donné F1 Tracker.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="#projets">Voir les projets</a>
+            <a class="btn btn--ghost" href="#contact">Me contacter</a>
+          </div>
+        </div>
+
+        <nav class="tower" aria-label="Projets">
+          <div class="tower-head"><span class="cond">Classement projets</span><span class="live">en ligne</span></div>
+          <a class="row row--lead" href="#projets"><span class="pos">P1</span><span class="bar"></span><span class="name">F1 Tracker<small>Python, PHP, JS</small></span><span class="gap">web</span></a>
+          <a class="row" href="#projets"><span class="pos">P2</span><span class="bar"></span><span class="name">Socket Jump<small>Godot, GDScript</small></span><span class="gap">jeu</span></a>
+          <div class="row row--pit"><span class="pos">P3</span><span class="bar"></span><span class="name">Prochain projet<small>en préparation</small></span><span class="gap">stand</span></div>
+        </nav>
+      </div>
+    </div>
+
+    <section id="projets">
+      <div class="wrap">
+        <div class="sec-head"><h2>Projets</h2></div>
+        <div class="projects">
+          <a class="project" href="#">
+            <figure class="project-img"><img src="../assets/img/F1_Tracker.png" alt="Tableau de bord F1 Tracker"></figure>
+            <div class="project-body">
+              <span class="num">P1</span>
+              <h3>F1 Tracker</h3>
+              <p>Suivi en temps réel des courses de F1, avec les données pertinentes de chaque session</p>
+              <ul class="stack"><li>Python</li><li>PHP</li><li>CSS</li><li>JS</li></ul>
+            </div>
+          </a>
+          <a class="project" href="#">
+            <figure class="project-img"><img src="../assets/img/Socket_Jump.png" alt="Écran titre de Socket Jump"></figure>
+            <div class="project-body">
+              <span class="num">P2</span>
+              <h3>Socket Jump</h3>
+              <p>Jeu réalisé sous Godot dans le cadre d'un projet universitaire</p>
+              <ul class="stack"><li>Godot</li><li>GDScript</li></ul>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="competences">
+      <div class="wrap">
+        <div class="sec-head"><h2>Compétences</h2></div>
+        <div class="sectors">
+          <div class="sector"><div class="sector-top"><h3>Réseaux</h3><span class="s">S1</span></div><ul><li>TCP / IP</li><li>VLAN et routage</li><li>Cisco, Stormshield</li><li>Wireshark</li><li>VPN, IPsec, SSL</li></ul></div>
+          <div class="sector"><div class="sector-top"><h3>Systèmes</h3><span class="s">S2</span></div><ul><li>Linux (Debian, Ubuntu)</li><li>Windows Server</li><li>Active Directory</li><li>Docker, Ansible, Vagrant</li><li>SSH, Bash, PowerShell</li></ul></div>
+          <div class="sector"><div class="sector-top"><h3>Programmation</h3><span class="s">S3</span></div><ul><li>Python, C#</li><li>HTML, CSS, JS</li><li>SQL</li><li>Node.js, Vercel</li></ul></div>
+          <div class="sector"><div class="sector-top"><h3>Télécoms</h3><span class="s">S4</span></div><ul><li>Architecture 4G / 5G</li><li>Fibre optique</li><li>VoIP, SIP</li><li>QoS</li><li>ADSL, Wi-Fi</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="a-propos">
+      <div class="wrap about">
+        <figure class="portrait"><img src="../assets/img/Photo_CV.png" alt="Portrait de Raphaël Chappe"></figure>
+        <div>
+          <div class="sec-head"><h2>À propos</h2></div>
+          <p>Passionné par les jeux vidéo et l'informatique depuis mon plus jeune âge, je cherche à comprendre les systèmes et le code qui se cachent derrière nos écrans. Le sport automobile est mon autre passion, et je l'allie à la programmation.</p>
+          <p>Pendant ma formation, j'ai conçu des maquettes réseau virtuelles et physiques, sécurisé des infrastructures, écrit des scripts d'automatisation en Python et développé des sites et des applications.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact">
+        <div class="sec-head" style="margin:0"><h2>Une opportunité, une question, une idée</h2></div>
+        <ul class="contact-list">
+          <li><a href="#">E-mail <span>contact@chp.raph</span></a></li>
+          <li><a href="https://github.com/Raphflx">GitHub <span>Raphflx</span></a></li>
+          <li><a href="#">LinkedIn <span>raphaël-chappe</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">© 2026 Raphaël Chappe</div></footer>
+</body>
+</html>
