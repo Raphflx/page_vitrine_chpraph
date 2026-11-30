@@ -6,155 +6,183 @@
   <meta name="description" content="Portfolio de Raphaël Chappe. Découvrez mes projets, compétences et coordonnées.">
   <meta http-equiv="Content-Security-Policy" content="
     default-src 'none';
+    script-src 'self' 'sha256-uae/o1+dgpyfvehrljA6k+d/tvmBZsgYUTp8WJt6Wb4=';
     style-src  'self' https://fonts.googleapis.com;
     font-src   https://fonts.gstatic.com;
     img-src    'self';
     base-uri   'none';
   ">
+  <script>(()=>{const r=document.documentElement;let t=null;try{t=localStorage.getItem('theme')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.classList.add('js')})();</script>
 
   <title>chp.raph</title>
   <link rel="icon" type="image/png" href="assets/img/logo.png">
+
   <!-- Polices -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Martian+Mono:wght@400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/themes.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
 </head>
 
 <body>
-
-  <input type="checkbox" id="theme-toggle" class="theme-checkbox" aria-label="Basculer le thème clair / sombre">
 
   <!-- ==============================
        HEADER
        ============================== -->
   <header class="site-header">
-    <nav class="nav" aria-label="Navigation principale">
+    <div class="container nav">
+      <a class="logo" href="#top"><span class="logo-node" aria-hidden="true"></span>chp.raph</a>
 
-      <ul class="nav-links" role="list">
-        <li><a href="#projets">Projets</a></li>
-        <li><a href="#competences">Compétences</a></li>
-        <li><a href="#a-propos">À propos</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links" id="main-nav" role="list">
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#a-propos">À propos</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
 
-      <label
-        for="theme-toggle"
-        class="theme-toggle"
-        aria-label="Basculer le thème clair / sombre"
-      >
-        <!-- Icône soleil — affiché en mode sombre -->
-        <span class="theme-icon theme-icon--sun" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"/>
-            <line x1="12" y1="1" x2="12" y2="3"/>
-            <line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1" y1="12" x2="3" y2="12"/>
-            <line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-          </svg>
-        </span>
-        <!-- Icône lune — affiché en mode clair -->
-        <span class="theme-icon theme-icon--moon" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-        </span>
-      </label>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre">
+        <!-- Lune — affichée en mode clair -->
+        <svg class="theme-icon--moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <!-- Soleil — affiché en mode sombre -->
+        <svg class="theme-icon--sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
 
-    </nav>
+      <button class="icon-btn burger" id="burger" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Ouvrir le menu">
+        <svg class="icon-open" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
   </header>
 
-  <main>
+  <main id="top">
 
     <!-- ==============================
-         PROJETS — première section
+         HERO
          ============================== -->
-    <section id="projets" class="section section--projects" aria-labelledby="projets-title">
-      <div class="container">
-        <header class="projects-intro reveal">
-          <div class="projects-intro-left">
-            <span class="section-label">// Chappe Raphaël</span>
-            <h1 id="projets-title" class="section-title">Projets</h1>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-layout">
+        <div>
+          <h1 id="hero-title">Raphaël Chappe</h1>
+          <p class="hero-lead">Réseaux, systèmes, programmation et télécoms. Voici mes projets et ce qui les relie.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#projets">Voir les projets</a>
+            <a class="btn btn--ghost" href="#contact">Me contacter</a>
           </div>
+        </div>
+
+        <figure class="topo" aria-label="Schéma reliant mes domaines de compétences à mes projets">
+          <figcaption class="topo-head">
+            <span class="meta">topologie.svg</span>
+            <span class="meta">7 nœuds, 6 liens</span>
+          </figcaption>
+
+          <!-- Version large -->
+          <svg class="topo-wide" viewBox="0 0 560 330" aria-hidden="true">
+            <path class="wire" d="M280 148 C 280 110, 74 110, 74 74"/>
+            <path class="wire" d="M280 148 C 280 110, 210 110, 210 74"/>
+            <path class="wire" d="M280 148 C 280 110, 350 110, 350 74"/>
+            <path class="wire" d="M280 148 C 280 110, 486 110, 486 74"/>
+            <path class="wire wire--live" d="M280 192 C 280 230, 170 230, 170 266"/>
+            <path class="wire wire--live" d="M280 192 C 280 230, 390 230, 390 266"/>
+
+            <g class="node"><rect x="16" y="30" width="116" height="44" rx="10"/><text x="74" y="50" text-anchor="middle">Réseaux</text><text class="sub" x="74" y="64" text-anchor="middle">TCP/IP, VLAN</text></g>
+            <g class="node"><rect x="152" y="30" width="116" height="44" rx="10"/><text x="210" y="50" text-anchor="middle">Systèmes</text><text class="sub" x="210" y="64" text-anchor="middle">Linux, Docker</text></g>
+            <g class="node"><rect x="292" y="30" width="116" height="44" rx="10"/><text x="350" y="50" text-anchor="middle">Programmation</text><text class="sub" x="350" y="64" text-anchor="middle">Python, JS</text></g>
+            <g class="node"><rect x="428" y="30" width="116" height="44" rx="10"/><text x="486" y="50" text-anchor="middle">Télécoms</text><text class="sub" x="486" y="64" text-anchor="middle">4G/5G, VoIP</text></g>
+
+            <g class="node core"><rect x="200" y="148" width="160" height="44" rx="10"/><text x="280" y="175" text-anchor="middle">Raphaël Chappe</text></g>
+
+            <g class="node proj"><rect x="100" y="266" width="140" height="44" rx="10"/><text x="170" y="286" text-anchor="middle">Socket Jump</text><text class="sub" x="170" y="300" text-anchor="middle">Godot</text></g>
+            <g class="node proj"><rect x="320" y="266" width="140" height="44" rx="10"/><text x="390" y="286" text-anchor="middle">F1 Tracker</text><text class="sub" x="390" y="300" text-anchor="middle">Python, PHP</text></g>
+          </svg>
+
+          <!-- Version mobile -->
+          <svg class="topo-tall" viewBox="0 0 340 360" aria-hidden="true">
+            <path class="wire" d="M12 36 C 4 120, 30 200, 80 200"/>
+            <path class="wire" d="M328 36 C 336 120, 310 200, 260 200"/>
+            <path class="wire" d="M87 124 C 87 150, 170 150, 170 176"/>
+            <path class="wire" d="M253 124 C 253 150, 170 150, 170 176"/>
+            <path class="wire wire--live" d="M170 224 C 170 262, 87 262, 87 300"/>
+            <path class="wire wire--live" d="M170 224 C 170 262, 253 262, 253 300"/>
+
+            <g class="node"><rect x="12" y="12" width="150" height="48" rx="10"/><text x="87" y="33" text-anchor="middle">Réseaux</text><text class="sub" x="87" y="49" text-anchor="middle">TCP/IP, VLAN</text></g>
+            <g class="node"><rect x="178" y="12" width="150" height="48" rx="10"/><text x="253" y="33" text-anchor="middle">Programmation</text><text class="sub" x="253" y="49" text-anchor="middle">Python, JS</text></g>
+            <g class="node"><rect x="12" y="76" width="150" height="48" rx="10"/><text x="87" y="97" text-anchor="middle">Systèmes</text><text class="sub" x="87" y="113" text-anchor="middle">Linux, Docker</text></g>
+            <g class="node"><rect x="178" y="76" width="150" height="48" rx="10"/><text x="253" y="97" text-anchor="middle">Télécoms</text><text class="sub" x="253" y="113" text-anchor="middle">4G/5G, VoIP</text></g>
+
+            <g class="node core"><rect x="80" y="176" width="180" height="48" rx="10"/><text x="170" y="205" text-anchor="middle">Raphaël Chappe</text></g>
+
+            <g class="node proj"><rect x="12" y="300" width="150" height="48" rx="10"/><text x="87" y="321" text-anchor="middle">Socket Jump</text><text class="sub" x="87" y="337" text-anchor="middle">Godot</text></g>
+            <g class="node proj"><rect x="178" y="300" width="150" height="48" rx="10"/><text x="253" y="321" text-anchor="middle">F1 Tracker</text><text class="sub" x="253" y="337" text-anchor="middle">Python, PHP</text></g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==============================
+         PROJETS
+         ============================== -->
+    <section id="projets" class="section" aria-labelledby="projets-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <h2 id="projets-title" class="section-title">Projets</h2>
         </header>
 
-        <div class="projects-grid" id="projectsGrid" aria-label="Liste des projets">
+        <div class="projects-list" id="projectsGrid">
 
-          <a class="project-card" href="games/socket-jump.html" target="_blank" rel="noopener noreferrer" aria-label="Jouer à Socket Jump (ouvre dans un nouvel onglet)">
-            <figure class="project-card-image">
-              <img src="assets/img/Socket_Jump.png" alt="Socket Jump" loading="lazy" width="400" height="225"> 
-            </figure>
-            <div class="project-card-body">
-              <h3 class="project-card-title">Socket Jump</h3>
-              <p class="project-card-description">Jeux fait sur Godot engine dans le cadre d'un projet universitaire</p>
-              <ul class="project-tags" role="list">
-                <li class="tag">Jeux</li>
-                <li class="tag">GDscript</li>
-              </ul>
-            </div>
+          <a class="project-item reveal" href="games/socket-jump.html" target="_blank" rel="noopener noreferrer">
+            <article class="project">
+              <figure class="project-image">
+                <img src="assets/img/projects/socket-jump.webp" alt="Écran titre du jeu Socket Jump" loading="lazy" width="1280" height="720">
+              </figure>
+              <div class="project-body">
+                <h3 class="project-title">Socket Jump</h3>
+                <p class="project-description">Jeu fait sur Godot Engine dans le cadre d'un projet universitaire</p>
+                <ul class="project-tags" role="list">
+                  <li class="tag">Jeu</li>
+                  <li class="tag">GDScript</li>
+                </ul>
+                <span class="project-link">Jouer à Socket Jump</span>
+              </div>
+            </article>
           </a>
 
-          <a class="project-card" href="https://f1tracker.chpraph.fr" target="_blank" rel="noopener noreferrer" aria-label="Voir F1 Tracker (ouvre dans un nouvel onglet)">
-            <figure class="project-card-image">
-              <img src="assets/img/F1_Tracker.png" alt="F1 Tracker" loading="lazy" width="400" height="225">
-            </figure>
-            <div class="project-card-body">
-              <h3 class="project-card-title">F1 Tracker</h3>
-              <p class="project-card-description">Suivie en temps réel des courses de F1 incluant toutes les données pertinentes</p>
-              <ul class="project-tags" role="list">
-                <li class="tag">Python</li>
-                <li class="tag">PHP</li>
-                <li class="tag">CSS</li>
-                <li class="tag">JS</li>
-              </ul>
-            </div>
+          <a class="project-item reveal" href="https://f1tracker.chpraph.fr" target="_blank" rel="noopener noreferrer">
+            <article class="project">
+              <figure class="project-image">
+                <img src="assets/img/projects/f1-tracker.webp" alt="Page d'un Grand Prix sur F1 Tracker, avec le tracé du circuit et le programme du week-end" loading="lazy" width="1280" height="720">
+              </figure>
+              <div class="project-body">
+                <h3 class="project-title">F1 Tracker</h3>
+                <p class="project-description">Suivi en temps réel des courses de F1 incluant toutes les données pertinentes</p>
+                <ul class="project-tags" role="list">
+                  <li class="tag">Python</li>
+                  <li class="tag">PHP</li>
+                  <li class="tag">CSS</li>
+                  <li class="tag">JS</li>
+                </ul>
+                <span class="project-link">Ouvrir F1 Tracker</span>
+              </div>
+            </article>
           </a>
-
-          <article class="project-card">
-            <figure class="project-card-image"></figure>
-            <div class="project-card-body">
-              <h3 class="project-card-title"></h3>
-              <p class="project-card-description"></p>
-              <ul class="project-tags" role="list">
-                <li class="tag"></li>
-                <li class="tag"></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <figure class="project-card-image"></figure>
-            <div class="project-card-body">
-              <h3 class="project-card-title"></h3>
-              <p class="project-card-description"></p>
-              <ul class="project-tags" role="list">
-                <li class="tag"></li>
-                <li class="tag"></li>
-                <li class="tag"></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <figure class="project-card-image"></figure>
-            <div class="project-card-body">
-              <h3 class="project-card-title"></h3>
-              <p class="project-card-description"></p>
-              <ul class="project-tags" role="list">
-                <li class="tag"></li>
-                <li class="tag"></li>
-                <li class="tag"></li>
-              </ul>
-            </div>
-          </article>
 
         </div>
       </div>
@@ -163,10 +191,9 @@
     <!-- ==============================
          COMPÉTENCES
          ============================== -->
-    <section id="competences" class="section section--skills" aria-labelledby="competences-title">
+    <section id="competences" class="section" aria-labelledby="competences-title">
       <div class="container">
         <header class="section-header reveal">
- 
           <h2 id="competences-title" class="section-title">Compétences</h2>
         </header>
 
@@ -179,7 +206,6 @@
               <li>Cisco / Stormshield</li>
               <li>Wireshark</li>
               <li>VPN / IPsec / SSL</li>
-
             </ul>
           </article>
 
@@ -197,7 +223,7 @@
           <article class="skill-category reveal">
             <h3 class="skill-category-title">Programmation</h3>
             <ul class="skill-list" role="list">
-              <li>Python / C# </li>
+              <li>Python / C#</li>
               <li>HTML / CSS / JS</li>
               <li>SQL</li>
               <li>Ansible</li>
@@ -206,7 +232,7 @@
           </article>
 
           <article class="skill-category reveal">
-            <h3 class="skill-category-title">Télécomunications</h3>
+            <h3 class="skill-category-title">Télécommunications</h3>
             <ul class="skill-list" role="list">
               <li>Architecture 4G / 5G</li>
               <li>Fibre optique</li>
@@ -222,14 +248,17 @@
     <!-- ==============================
          À PROPOS
          ============================== -->
-    <section id="a-propos" class="section section--about" aria-labelledby="about-title">
+    <section id="a-propos" class="section" aria-labelledby="about-title">
       <div class="container">
         <header class="section-header reveal">
-
           <h2 id="about-title" class="section-title">À propos</h2>
         </header>
 
         <div class="about-layout">
+          <figure class="about-avatar reveal">
+            <img src="assets/img/photo-profil.webp" alt="Photo de profil de Raphaël Chappe" width="438" height="468" loading="lazy">
+          </figure>
+
           <div class="about-text reveal">
             <p>
               Passionné par les jeux vidéo et l'informatique depuis mon plus jeune âge,
@@ -243,16 +272,6 @@
               ainsi que le développement de sites et d'applications.
             </p>
           </div>
-
-          <figure class="about-avatar reveal">
-            <img
-              src="assets/img/Photo_CV.png"
-              alt="Photo de profil de Raph"
-              width="240"
-              height="240"
-              loading="lazy"
-            >
-          </figure>
         </div>
       </div>
     </section>
@@ -260,68 +279,42 @@
     <!-- ==============================
          CONTACT
          ============================== -->
-    <section id="contact" class="section section--contact" aria-labelledby="contact-title">
+    <section id="contact" class="section" aria-labelledby="contact-title">
       <div class="container">
-        <header class="section-header reveal">
+        <div class="contact-box reveal">
+          <h2 id="contact-title" class="contact-title">Une opportunité, une question, une idée ?</h2>
 
-          <h2 id="contact-title" class="section-title">Contact</h2>
-        </header>
-
-        <p class="contact-intro reveal">Une opportunité, une question, une idée ?</p>
-
-        <div class="contact-links reveal">
-          <a href="mailto:contact&#64;chp&#46;raph" class="contact-link" aria-label="Envoyer un e-mail à contact arobase chp.raph">
-            <span class="contact-link-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
-            </span>
-            contact&#64;chp&#46;raph
-          </a>
-
-          <a
-            href="https://github.com/Raphflx"
-            class="contact-link"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Profil GitHub (ouvre dans un nouvel onglet)"
-          >
-            <span class="contact-link-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57
-                  0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695
-                  -.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99
-                  .105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225
-                  -.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405
-                  c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225
-                  0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3
-                  0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-              </svg>
-            </span>
-            GitHub
-          </a>
-
-          <a
-            href="https://linkedin.com/in/raphaël-chappe"
-            class="contact-link"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Profil LinkedIn (ouvre dans un nouvel onglet)"
-          >
-            <span class="contact-link-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136
-                  2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37
-                  4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063
-                  2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542
-                  C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0
-                  22.222 0h.003z"/>
-              </svg>
-            </span>
-            LinkedIn
-          </a>
+          <ul class="contact-links" role="list">
+            <li>
+              <a href="mailto:contact&#64;chp&#46;raph" class="contact-link" aria-label="Envoyer un e-mail à contact arobase chp.raph">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                E-mail
+                <span class="meta">contact&#64;chp&#46;raph</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/Raphflx" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="Profil GitHub (ouvre dans un nouvel onglet)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                GitHub
+                <span class="meta">Raphflx</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://linkedin.com/in/raphaël-chappe" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="Profil LinkedIn (ouvre dans un nouvel onglet)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+                LinkedIn
+                <span class="meta">raphaël-chappe</span>
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -336,7 +329,6 @@
       <p>© 2026 chp.raph — Fait avec du HTML, du CSS et de la curiosité.</p>
     </div>
   </footer>
-
 
 </body>
 </html>

@@ -19,41 +19,14 @@ No framework. No build step. No dependencies.
 
 ## Theme switching
 
-Theme is controlled via a `data-theme` attribute on `<body>`, toggled by JavaScript. The chosen theme is persisted in `localStorage` so it survives page reloads.
+Theme is controlled via a `data-theme` attribute on `<html>` (`light` / `dark`), toggled by `assets/js/main.js` on `#theme-toggle` and persisted in `localStorage` (key `theme`). With no stored value, the OS preference (`prefers-color-scheme`) is used.
 
-```html
-<!-- In index.html -->
-<button id="theme-toggle" aria-label="Basculer le thème clair / sombre">...</button>
-```
-
-```js
-// In assets/js/main.js
-const toggle = document.getElementById('theme-toggle');
-const stored = localStorage.getItem('theme') ?? 'light';
-document.body.dataset.theme = stored;
-
-toggle.addEventListener('click', () => {
-  const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.body.dataset.theme = next;
-  localStorage.setItem('theme', next);
-});
-```
+An inline `<script>` in `<head>`, right after the CSP meta and before any CSS, sets `data-theme` (and the `js` class used by scroll reveals) to avoid a flash of the wrong theme. The CSP allows it through a `sha256-…` hash: **if you change that inline script, recompute the hash** (`printf '%s' '<script content>' | openssl dgst -sha256 -binary | base64`) and update `script-src`.
 
 ```css
 /* In themes.css */
 :root, [data-theme="light"] { /* light mode variables */ }
 [data-theme="dark"] { /* dark mode variables */ }
-```
-
-To avoid a flash of wrong theme (FOUC), add an inline `<script>` in `<head>` — **before** any CSS — that reads `localStorage` and sets `data-theme` immediately:
-
-```html
-<head>
-  <script>
-    document.documentElement.dataset.theme = localStorage.getItem('theme') ?? 'light';
-  </script>
-  <!-- stylesheets here -->
-</head>
 ```
 
 ## Mobile nav menu
@@ -68,25 +41,28 @@ burger.addEventListener('click', () => nav.classList.toggle('is-open'));
 
 ## Adding a project
 
-Add a new `<article class="project-card">` block directly in `index.html` inside `#projectsGrid`. No loader script, no JSON files — static HTML is sufficient and preferable for SEO and performance.
+Add a new project block directly in `index.html` inside `#projectsGrid`. No loader script, no JSON files — static HTML is sufficient and preferable for SEO and performance.
 
 ```html
-<article class="project-card">
-  <figure class="project-card-image">
-    <img src="assets/img/projects/<slug>.webp" alt="Description du projet" loading="lazy" width="400" height="225">
-  </figure>
-  <div class="project-card-body">
-    <h3 class="project-card-title">Nom du projet</h3>
-    <p class="project-card-description">Description courte.</p>
-    <ul class="project-tags" role="list">
-      <li class="tag">Tag1</li>
-      <li class="tag">Tag2</li>
-    </ul>
-  </div>
-</article>
+<a class="project-item reveal" href="<url>" target="_blank" rel="noopener noreferrer">
+  <article class="project">
+    <figure class="project-image">
+      <img src="assets/img/projects/<slug>.webp" alt="Description du projet" loading="lazy" width="1280" height="720">
+    </figure>
+    <div class="project-body">
+      <h3 class="project-title">Nom du projet</h3>
+      <p class="project-description">Description courte.</p>
+      <ul class="project-tags" role="list">
+        <li class="tag">Tag1</li>
+        <li class="tag">Tag2</li>
+      </ul>
+      <span class="project-link">Ouvrir le projet</span>
+    </div>
+  </article>
+</a>
 ```
 
-If the project links somewhere, wrap the `<article>` in an `<a>` with `target="_blank" rel="noopener noreferrer"`.
+Without a link, use `<div class="project-item reveal">` instead of `<a>` and drop the `.project-link` span. Consider also adding the project as a node in the hero topology SVGs (both `.topo-wide` and `.topo-tall`).
 
 ## Animations / scroll effects
 
@@ -134,7 +110,7 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 | Feature | Approach |
 |---|---|
-| Dark/light toggle | JS `data-theme` on `<body>` + `localStorage` |
+| Dark/light toggle | JS `data-theme` on `<html>` + `localStorage` |
 | Mobile nav menu | JS `.classList.toggle('is-open')` |
 | Accordion / FAQ | `<details>` / `<summary>` (CSS-native, no JS needed) |
 | Tabs | JS + `aria-selected` for accessibility |
