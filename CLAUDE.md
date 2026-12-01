@@ -71,6 +71,10 @@ Pages of this site (like `games/socket-jump.html`) open in the same tab: drop `t
 
 Without a link, use `<div class="project-item reveal">` instead of `<a>` and drop the `.project-link` span. Also add the project as a node in the hero topology SVGs (both `.topo-wide` and `.topo-tall`), wrapped in `<a class="topo-link" href="…" tabindex="-1">` (a mouse shortcut; the card stays the keyboard-accessible link).
 
+### Case studies
+
+A project with a case study gets its own page in `projets/<slug>.html` (same `<head>` and header as the other pages, paths prefixed with `../`, its own `canonical`, OG tags and a 1200 × 630 image in `assets/img/og/<slug>.jpg`, plus an entry in `sitemap.xml`). Its card in `index.html` is then an `<article class="project-item project-item--case reveal">` instead of an `<a>`: the title link `.project-main-link` stretches over the whole card (→ case study) and a `.project-link--ext` link sits on top of it (→ live site, new tab). The hero topology node for the project points to the case study.
+
 ## Animations / scroll effects
 
 Prefer `IntersectionObserver` for scroll-driven entrance animations — better browser support than `animation-timeline: view()` and easier to control.

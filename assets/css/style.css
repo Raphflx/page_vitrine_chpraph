@@ -454,6 +454,51 @@ button {
 
 .project-item:hover .project-link { color: var(--text); }
 
+/* Carte avec étude de cas : toute la carte mène à l'étude,
+   le lien « Ouvrir le site » reste cliquable par-dessus */
+.project-item--case { position: relative; }
+
+.project-main-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-main-link:focus-visible { outline: none; }
+
+.project-main-link:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.project-links {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.project-links .project-link { margin-top: 0; }
+
+.project-link--ext {
+  position: relative;
+  z-index: 2;
+}
+
+.project-item--case:hover .project-link--ext { color: var(--accent); }
+.project-item--case .project-link--ext:hover { color: var(--text); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
 .project-item:hover .project-image { border-color: var(--line-strong); }
 
 /* =========================================
@@ -722,6 +767,93 @@ button {
 }
 
 .topo .lost text { fill: var(--danger); }
+
+/* =========================================
+   ÉTUDES DE CAS
+   ========================================= */
+.case { padding-top: 32px; }
+
+@media (min-width: 768px) {
+  .case { padding-top: 48px; }
+}
+
+.case-back {
+  display: inline-block;
+  font-size: 15px;
+  color: var(--text-2);
+  transition: color 0.15s ease;
+}
+
+.case-back:hover { color: var(--text); }
+
+.case-header {
+  margin-top: 32px;
+  max-width: 760px;
+}
+
+.case-title {
+  margin-top: 8px;
+  font-size: clamp(40px, 6vw, 64px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.case-lead {
+  margin-top: 20px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--text-2);
+  max-width: 60ch;
+}
+
+.case-facts {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 768px) {
+  .case-facts { grid-template-columns: repeat(4, auto); justify-content: start; gap: 16px 48px; }
+}
+
+.case-facts dt {
+  font-family: 'Martian Mono', monospace;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.case-facts dd {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.case-shot {
+  margin: 48px 0 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background-color: var(--media-bg);
+}
+
+.case-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-body { margin-top: 16px; }
+
+.case-body h2 { margin-top: 48px; }
+
+.case-diagram {
+  margin: 24px 0 0;
+  max-width: 480px;
+}
 
 /* =========================================
    APPARITION AU SCROLL (activée par JS)

@@ -129,8 +129,8 @@
             <g class="node core"><rect x="200" y="148" width="160" height="44" rx="10"/><text x="280" y="175" text-anchor="middle">Raphaël Chappe</text></g>
 
             <a class="topo-link" href="games/socket-jump.html" tabindex="-1"><g class="node proj"><rect x="40" y="266" width="140" height="44" rx="10"/><text x="110" y="286" text-anchor="middle">Socket Jump</text><text class="sub" x="110" y="300" text-anchor="middle">Godot</text></g></a>
-            <a class="topo-link" href="https://f1tracker.chpraph.fr" target="_blank" rel="noopener noreferrer" tabindex="-1"><g class="node proj"><rect x="210" y="266" width="140" height="44" rx="10"/><text x="280" y="286" text-anchor="middle">F1 Tracker</text><text class="sub" x="280" y="300" text-anchor="middle">Python, PHP</text></g></a>
-            <a class="topo-link" href="https://trolley.chpraph.fr" target="_blank" rel="noopener noreferrer" tabindex="-1"><g class="node proj"><rect x="380" y="266" width="140" height="44" rx="10"/><text x="450" y="286" text-anchor="middle">Dilemmes</text><text class="sub" x="450" y="300" text-anchor="middle">JS, Chart.js</text></g></a>
+            <a class="topo-link" href="projets/f1-tracker.html" tabindex="-1"><g class="node proj"><rect x="210" y="266" width="140" height="44" rx="10"/><text x="280" y="286" text-anchor="middle">F1 Tracker</text><text class="sub" x="280" y="300" text-anchor="middle">Python, PHP</text></g></a>
+            <a class="topo-link" href="projets/dilemmes.html" tabindex="-1"><g class="node proj"><rect x="380" y="266" width="140" height="44" rx="10"/><text x="450" y="286" text-anchor="middle">Dilemmes</text><text class="sub" x="450" y="300" text-anchor="middle">JS, Chart.js</text></g></a>
           </svg>
 
           <!-- Version mobile -->
@@ -151,8 +151,8 @@
             <g class="node core"><rect x="80" y="176" width="180" height="48" rx="10"/><text x="170" y="205" text-anchor="middle">Raphaël Chappe</text></g>
 
             <a class="topo-link" href="games/socket-jump.html" tabindex="-1"><g class="node proj"><rect x="12" y="300" width="100" height="48" rx="10"/><text x="62" y="321" text-anchor="middle">Socket Jump</text><text class="sub" x="62" y="337" text-anchor="middle">Godot</text></g></a>
-            <a class="topo-link" href="https://f1tracker.chpraph.fr" target="_blank" rel="noopener noreferrer" tabindex="-1"><g class="node proj"><rect x="120" y="300" width="100" height="48" rx="10"/><text x="170" y="321" text-anchor="middle">F1 Tracker</text><text class="sub" x="170" y="337" text-anchor="middle">Python, PHP</text></g></a>
-            <a class="topo-link" href="https://trolley.chpraph.fr" target="_blank" rel="noopener noreferrer" tabindex="-1"><g class="node proj"><rect x="228" y="300" width="100" height="48" rx="10"/><text x="278" y="321" text-anchor="middle">Dilemmes</text><text class="sub" x="278" y="337" text-anchor="middle">JS, Chart.js</text></g></a>
+            <a class="topo-link" href="projets/f1-tracker.html" tabindex="-1"><g class="node proj"><rect x="120" y="300" width="100" height="48" rx="10"/><text x="170" y="321" text-anchor="middle">F1 Tracker</text><text class="sub" x="170" y="337" text-anchor="middle">Python, PHP</text></g></a>
+            <a class="topo-link" href="projets/dilemmes.html" tabindex="-1"><g class="node proj"><rect x="228" y="300" width="100" height="48" rx="10"/><text x="278" y="321" text-anchor="middle">Dilemmes</text><text class="sub" x="278" y="337" text-anchor="middle">JS, Chart.js</text></g></a>
           </svg>
         </figure>
       </div>
@@ -186,13 +186,13 @@
             </article>
           </a>
 
-          <a class="project-item reveal" href="https://f1tracker.chpraph.fr" target="_blank" rel="noopener noreferrer">
-            <article class="project">
+          <article class="project-item project-item--case reveal">
+            <div class="project">
               <figure class="project-image">
                 <img src="assets/img/projects/f1-tracker.webp" alt="Page d'un Grand Prix sur F1 Tracker, avec le tracé du circuit et le programme du week-end" loading="lazy" width="1280" height="720">
               </figure>
               <div class="project-body">
-                <h3 class="project-title">F1 Tracker</h3>
+                <h3 class="project-title"><a class="project-main-link" href="projets/f1-tracker.html">F1 Tracker</a></h3>
                 <p class="project-description">Suivi en temps réel des courses de F1 incluant toutes les données pertinentes. Toujours en développement</p>
                 <ul class="project-tags" role="list">
                   <li class="tag">Python</li>
@@ -200,28 +200,34 @@
                   <li class="tag">CSS</li>
                   <li class="tag">JS</li>
                 </ul>
-                <span class="project-link">Ouvrir F1 Tracker</span>
+                <div class="project-links">
+                  <span class="project-link">Lire l'étude de cas</span>
+                  <a class="project-link project-link--ext" href="https://f1tracker.chpraph.fr" target="_blank" rel="noopener noreferrer">Ouvrir le site<span class="visually-hidden"> (nouvel onglet)</span></a>
+                </div>
               </div>
-            </article>
-          </a>
+            </div>
+          </article>
 
-          <a class="project-item reveal" href="https://trolley.chpraph.fr" target="_blank" rel="noopener noreferrer">
-            <article class="project">
+          <article class="project-item project-item--case reveal">
+            <div class="project">
               <figure class="project-image">
                 <img src="assets/img/projects/dilemmes.webp" alt="Écran d'accueil du jeu Dilemmes : un aiguillage de voie ferrée et la question « Quand aucune issue n'est la bonne, que choisissez-vous ? »" loading="lazy" width="1280" height="720">
               </figure>
               <div class="project-body">
-                <h3 class="project-title">Dilemmes</h3>
+                <h3 class="project-title"><a class="project-main-link" href="projets/dilemmes.html">Dilemmes</a></h3>
                 <p class="project-description">Jeu web de dilemmes moraux inspirés du problème du tramway (trolley problem). À la fin de la partie, un profil moral sur 8 axes</p>
                 <ul class="project-tags" role="list">
                   <li class="tag">Jeu</li>
                   <li class="tag">JS</li>
                   <li class="tag">Chart.js</li>
                 </ul>
-                <span class="project-link">Jouer à Dilemmes</span>
+                <div class="project-links">
+                  <span class="project-link">Lire l'étude de cas</span>
+                  <a class="project-link project-link--ext" href="https://trolley.chpraph.fr" target="_blank" rel="noopener noreferrer">Jouer<span class="visually-hidden"> (nouvel onglet)</span></a>
+                </div>
               </div>
-            </article>
-          </a>
+            </div>
+          </article>
 
         </div>
       </div>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Étude de cas de Dilemmes : un jeu web de dilemmes moraux inspirés du problème du tramway, en JavaScript sans framework, entièrement piloté par des données JSON.">
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'none';
+    script-src 'self' 'sha256-uae/o1+dgpyfvehrljA6k+d/tvmBZsgYUTp8WJt6Wb4=';
+    style-src  'self' https://fonts.googleapis.com;
+    font-src   https://fonts.gstatic.com;
+    img-src    'self';
+    base-uri   'none';
+  ">
+  <script>(()=>{const r=document.documentElement;let t=null;try{t=localStorage.getItem('theme')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.classList.add('js')})();</script>
+
+  <title>Dilemmes – Étude de cas | Raphaël Chappe</title>
+  <link rel="canonical" href="https://chpraph.fr/projets/dilemmes.html">
+
+  <!-- Aperçu lors d'un partage (LinkedIn, Discord, messageries…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="chp.raph">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://chpraph.fr/projets/dilemmes.html">
+  <meta property="og:title" content="Dilemmes – Étude de cas">
+  <meta property="og:description" content="Étude de cas de Dilemmes : un jeu web de dilemmes moraux inspirés du problème du tramway, en JavaScript sans framework, entièrement piloté par des données JSON.">
+  <meta property="og:image" content="https://chpraph.fr/assets/img/og/dilemmes.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Écran d&#39;accueil du jeu Dilemmes">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" id="favicon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Martian+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/themes.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/theme-favicon.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ==============================
+       HEADER
+       ============================== -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="../index.html"><span class="logo-node" aria-hidden="true"></span>chp.raph</a>
+
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links" id="main-nav" role="list">
+          <li><a href="../index.html#projets">Projets</a></li>
+          <li><a href="../index.html#competences">Compétences</a></li>
+          <li><a href="../index.html#a-propos">À propos</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre">
+        <!-- Lune — affichée en mode clair -->
+        <svg class="theme-icon--moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <!-- Soleil — affiché en mode sombre -->
+        <svg class="theme-icon--sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+
+      <button class="icon-btn burger" id="burger" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Ouvrir le menu">
+        <svg class="icon-open" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <article class="section case" aria-labelledby="case-title">
+      <div class="container">
+        <a class="case-back" href="../index.html#projets">&larr; Tous les projets</a>
+
+        <header class="case-header">
+          <p class="meta">Étude de cas</p>
+          <h1 id="case-title" class="case-title">Dilemmes</h1>
+          <p class="case-lead">Un jeu web de dilemmes de vie ou de mort, inspirés du problème du tramway (trolley problem). Il n'y a pas de bonne réponse : à la fin, le joueur découvre son profil moral, sans jugement.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="https://trolley.chpraph.fr" target="_blank" rel="noopener noreferrer">Jouer à Dilemmes</a>
+            <a class="btn btn--ghost" href="https://github.com/Raphflx/trolley-problem" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub</a>
+          </div>
+          <dl class="case-facts">
+            <div><dt>Type</dt><dd>Projet personnel</dd></div>
+            <div><dt>Stack</dt><dd>HTML, CSS, JavaScript, Chart.js</dd></div>
+            <div><dt>Durée d&#39;une partie</dt><dd>10 à 15 minutes</dd></div>
+            <div><dt>Statut</dt><dd>En ligne</dd></div>
+          </dl>
+        </header>
+
+        <figure class="case-shot">
+          <img src="../assets/img/projects/dilemmes.webp" alt="Écran d&#39;accueil du jeu Dilemmes : un aiguillage de voie ferrée et la question « Quand aucune issue n&#39;est la bonne, que choisissez-vous ? »" width="1280" height="720">
+        </figure>
+
+        <div class="case-body legal-text">
+
+          <h2>Le principe</h2>
+          <p>Le joueur enchaîne une quinzaine de situations fictives, avec deux ou trois options chacune, dont parfois « Ne rien faire ». Chaque choix fait évoluer des scores cachés sur 8 axes moraux : utilitarisme, principes, empathie, loyauté, justice, respect de l'autorité, interventionnisme et prise de risque.</p>
+
+          <h2>L'écran de résultats</h2>
+          <ul>
+            <li>Un <strong>diagramme radar</strong> sur les 8 axes</li>
+            <li>Un <strong>curseur Instinctif / Réfléchi</strong>, calculé à partir du temps de réponse</li>
+            <li>Une <strong>jauge de cohérence</strong>, qui compare les choix faits sur des dilemmes construits sur la même logique</li>
+            <li>Un <strong>profil final</strong>, des textes d'interprétation et le profil à télécharger en image</li>
+          </ul>
+
+          <h2>Architecture</h2>
+          <p>Tout le contenu (dilemmes, barème, profils, textes) vit dans des fichiers JSON. Le code ne contient aucun texte de dilemme ni aucun point en dur : on peut ajouter ou modifier un dilemme en éditant seulement <code>dilemmes.json</code>.</p>
+          <figure class="topo case-diagram" aria-label="Schéma : les fichiers JSON alimentent moteur.js, puis scores.js et profils.js, qui produisent l'écran de résultats ; un outil de vérification simule 1 000 parties sur les mêmes données">
+            <figcaption class="topo-head"><span class="meta">architecture</span><span class="meta">6 composants</span></figcaption>
+            <svg viewBox="0 0 340 352" aria-hidden="true"><path class="wire" d="M87 60 C 87 80, 170 80, 170 100"/><path class="wire" stroke-dasharray="3 5" d="M162 36 L 178 36"/><path class="wire" d="M170 148 C 170 168, 87 168, 87 188"/><path class="wire" d="M170 148 C 170 168, 253 168, 253 188"/><path class="wire wire--live" d="M87 236 C 87 256, 170 256, 170 276"/><path class="wire wire--live" d="M253 236 C 253 256, 170 256, 170 276"/><g class="node core"><rect x="12" y="12" width="150" height="48" rx="10"/><text x="87" y="33" text-anchor="middle">data/*.json</text><text class="sub" x="87" y="49" text-anchor="middle">dilemmes, barème</text></g><g class="node"><rect x="178" y="12" width="150" height="48" rx="10"/><text x="253" y="33" text-anchor="middle">verification.html</text><text class="sub" x="253" y="49" text-anchor="middle">1 000 parties simulées</text></g><g class="node"><rect x="70" y="100" width="200" height="48" rx="10"/><text x="170" y="121" text-anchor="middle">moteur.js</text><text class="sub" x="170" y="137" text-anchor="middle">choix et chronométrage</text></g><g class="node"><rect x="12" y="188" width="150" height="48" rx="10"/><text x="87" y="209" text-anchor="middle">scores.js</text><text class="sub" x="87" y="225" text-anchor="middle">calculs purs, testés</text></g><g class="node"><rect x="178" y="188" width="150" height="48" rx="10"/><text x="253" y="209" text-anchor="middle">profils.js</text><text class="sub" x="253" y="225" text-anchor="middle">profil final</text></g><g class="node proj"><rect x="70" y="276" width="200" height="48" rx="10"/><text x="170" y="297" text-anchor="middle">resultats.js</text><text class="sub" x="170" y="313" text-anchor="middle">radar Chart.js, export</text></g></svg>
+          </figure>
+
+          <h2>Choix techniques</h2>
+          <ul>
+            <li><strong>Des calculs purs et testés.</strong> Les fonctions de score prennent les données et les choix, et rendent des scores, sans effet de bord. Elles sont couvertes par des tests automatisés.</li>
+            <li><strong>Une normalisation automatique.</strong> Pour chaque axe, le minimum et le maximum possibles sont calculés à partir de <code>dilemmes.json</code>, puis le score est ramené entre 0 et 100. Ajouter un dilemme ne demande aucun réglage.</li>
+            <li><strong>Mesurer l'instinct.</strong> Le temps de réponse de chaque dilemme est corrigé d'un temps de lecture estimé (le nombre de mots divisé par 4, en secondes), puis on prend la médiane, moins sensible à une pause du joueur.</li>
+            <li><strong>Vérifier le barème avant de publier.</strong> Un outil simule 1 000 parties et signale les axes trop peu testés, ceux qui varient toujours ensemble et les profils jamais attribués.</li>
+            <li><strong>Aucune donnée envoyée.</strong> Pas de serveur applicatif ni de cookie de suivi : les polices et Chart.js sont hébergés avec le jeu, et les informations facultatives du joueur restent dans son navigateur.</li>
+            <li><strong>Un déploiement simple.</strong> Le site est 100 % statique, déployé depuis la branche <code>main</code> avec l'extension Git de Plesk ; les fichiers de développement sont retirés au déploiement.</li>
+          </ul>
+
+          <h2>Prochaines étapes</h2>
+          <p>Une analyse des choix par IA est envisagée, en option : l'architecture a été pensée pour l'ajouter sans tout réécrire.</p>
+
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- ==============================
+       FOOTER
+       ============================== -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>© 2026 chp.raph — Fait avec du HTML, du CSS et de la curiosité.</p>
+      <a href="../mentions-legales.html">Mentions légales et confidentialité</a>
+    </div>
+  </footer>
+
+</body>
+</html>
