@@ -104,6 +104,7 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 - `robots.txt` and `sitemap.xml` live at the site root. When a page is added or changes, add/update its `<url>` and `<lastmod>` in `sitemap.xml`.
 - Each page declares `<link rel="canonical">` with its `https://chpraph.fr/…` URL (the official host, without `www`).
+- Each page has Open Graph tags (`og:*` + `twitter:card`) with absolute URLs. Share images are 1200 × 630 in `assets/img/og/`, in PNG/JPG rather than WebP (not every social network reads WebP).
 
 ## Code rules
 
