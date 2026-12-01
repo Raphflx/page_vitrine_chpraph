@@ -67,7 +67,9 @@ Add a new project block directly in `index.html` inside `#projectsGrid`. No load
 </a>
 ```
 
-Without a link, use `<div class="project-item reveal">` instead of `<a>` and drop the `.project-link` span. Consider also adding the project as a node in the hero topology SVGs (both `.topo-wide` and `.topo-tall`).
+Pages of this site (like `games/socket-jump.html`) open in the same tab: drop `target`/`rel` and make the page link back to `index.html#projets`. External sites keep `target="_blank" rel="noopener noreferrer"`.
+
+Without a link, use `<div class="project-item reveal">` instead of `<a>` and drop the `.project-link` span. Also add the project as a node in the hero topology SVGs (both `.topo-wide` and `.topo-tall`), wrapped in `<a class="topo-link" href="…" tabindex="-1">` (a mouse shortcut; the card stays the keyboard-accessible link).
 
 ## Animations / scroll effects
 

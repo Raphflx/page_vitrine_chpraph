@@ -328,6 +328,11 @@ button {
 
 .topo .proj text { fill: var(--accent-ink); }
 
+/* Nœuds projet cliquables (raccourci souris, les cartes restent le lien principal) */
+.topo-link { cursor: pointer; }
+.topo-link rect { transition: stroke-width 0.15s ease; }
+.topo-link:hover rect { stroke-width: 2; }
+
 @media (prefers-reduced-motion: no-preference) {
   .topo .wire--live { animation: flow 1.6s linear infinite; }
 }
