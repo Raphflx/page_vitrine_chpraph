@@ -1,0 +1,7 @@
+# robots.txt — chpraph.fr
+# Tout le site peut être exploré par les moteurs de recherche.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://chpraph.fr/sitemap.xml

@@ -4,7 +4,7 @@
  * ou classe "dark" / "light". Sans indication, on suit le thème du système.
  */
 (function () {
-  // Chemins relatifs : fonctionne aussi en ouvrant index.html directement
+  // Noms de fichiers, résolus par rapport au <link id="favicon"> de la page
   var ICONS = { dark: 'favicon-dark.svg', light: 'favicon-light.svg' };
 
   function currentTheme() {
@@ -23,8 +23,9 @@
   function apply() {
     var link = document.getElementById('favicon');
     if (!link) return;
-    var href = ICONS[currentTheme()];
-    if (link.getAttribute('href') !== href) link.setAttribute('href', href);
+    // Résout le nom de fichier par rapport au favicon actuel : marche depuis la racine comme depuis games/
+    var href = new URL(ICONS[currentTheme()], link.href).href;
+    if (link.href !== href) link.href = href;
   }
 
   // Réagit au clic sur le bouton de thème (changement d'attribut ou de classe)
