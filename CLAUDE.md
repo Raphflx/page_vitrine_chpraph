@@ -100,6 +100,11 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 }
 ```
 
+## SEO files
+
+- `robots.txt` and `sitemap.xml` live at the site root. When a page is added or changes, add/update its `<url>` and `<lastmod>` in `sitemap.xml`.
+- Each page declares `<link rel="canonical">` with its `https://chpraph.fr/…` URL (the official host, without `www`).
+
 ## Code rules
 
 - HTML must be semantic: `<section>`, `<article>`, `<nav>`, `<main>`, `<header>`, `<footer>`
