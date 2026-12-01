@@ -39,6 +39,11 @@
   --contact-row:   rgba(255, 255, 255, 0.06);
   --contact-row-hover: rgba(255, 255, 255, 0.12);
 
+  /* Erreurs */
+  --danger:        #dc2626;
+  --danger-soft:   rgba(220, 38, 38, 0.1);
+  --danger-line:   rgba(220, 38, 38, 0.3);
+
   /* Divers */
   --media-bg:      #0b0d14;
   --header-bg:     rgba(243, 245, 248, 0.85);
@@ -77,6 +82,10 @@
   --contact-meta:  #8a91a3;
   --contact-row:   rgba(238, 240, 245, 0.05);
   --contact-row-hover: rgba(238, 240, 245, 0.1);
+
+  --danger:        #e5484d;
+  --danger-soft:   rgba(229, 72, 77, 0.12);
+  --danger-line:   rgba(229, 72, 77, 0.3);
 
   --media-bg:      #07080d;
   --header-bg:     rgba(11, 13, 20, 0.85);

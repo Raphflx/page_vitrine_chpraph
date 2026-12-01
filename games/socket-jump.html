@@ -7,17 +7,23 @@
     default-src  'none';
     style-src    'self' https://fonts.googleapis.com;
     font-src     https://fonts.gstatic.com;
-    script-src   'self' 'wasm-unsafe-eval';
+    script-src   'self' 'wasm-unsafe-eval' 'sha256-uae/o1+dgpyfvehrljA6k+d/tvmBZsgYUTp8WJt6Wb4=';
     img-src      'self' blob: data:;
     connect-src  'self' blob:;
     worker-src   'self' blob:;
     base-uri     'none';
   ">
+  <script>(()=>{const r=document.documentElement;let t=null;try{t=localStorage.getItem('theme')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.classList.add('js')})();</script>
   <title>Socket Jump — chpraph</title>
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" id="favicon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=DM+Sans:wght@400&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Martian+Mono:wght@400&display=swap">
   <link rel="stylesheet" href="../assets/css/themes.css">
   <link rel="stylesheet" href="socket-jump.css">
+  <script src="../assets/js/theme-favicon.js" defer></script>
 </head>
 <body>
 <div class="page">
@@ -32,8 +38,8 @@
 
     <div class="header-right">
       <ul class="game-tags" role="list">
-        <li class="tag">Jeux</li>
-        <li class="tag">GDscript</li>
+        <li class="tag">Jeu</li>
+        <li class="tag">GDScript</li>
         <li class="tag">Godot</li>
       </ul>
       <button class="fullscreen-btn" id="fsBtn" aria-label="Plein écran" title="Plein écran">
@@ -56,7 +62,7 @@
       </div>
       <div class="loader-info">
         <p class="loader-name">Socket Jump</p>
-        <div class="progress-track" id="progressTrack" style="opacity:0">
+        <div class="progress-track" id="progressTrack">
           <div class="progress-fill" id="progressFill"></div>
         </div>
         <p class="loader-status" id="loaderStatus">Initialisation…</p>

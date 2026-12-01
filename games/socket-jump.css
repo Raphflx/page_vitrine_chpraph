@@ -4,7 +4,7 @@ html, body {
   height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
   overflow: hidden;
 }
 
@@ -23,7 +23,7 @@ html, body {
   height: 52px;
   padding: 0 1.25rem;
   background: var(--surface);
-  border-bottom: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--line-strong);
   flex-shrink: 0;
   position: relative;
 }
@@ -32,10 +32,10 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: var(--text-muted);
+  color: var(--text-2);
   text-decoration: none;
   font-size: 0.875rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Martian Mono', monospace;
   transition: color 0.2s;
   z-index: 1;
 }
@@ -45,9 +45,9 @@ html, body {
 .back-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .game-title {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: 'Schibsted Grotesk', sans-serif;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.05em;
   position: absolute;
   left: 50%;
@@ -63,17 +63,16 @@ html, body {
 
 .game-tags {
   display: flex;
+  list-style: none;
   gap: 0.4rem;
 }
 
 .tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.63rem;
-  background: rgba(var(--accent-rgb), 0.18);
-  border: 1px solid rgba(var(--accent-rgb), 0.35);
-  color: var(--accent-hover);
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
+  font-size: 13px;
+  background: var(--raised);
+  color: var(--text-2);
+  padding: 4px 10px;
+  border-radius: 6px;
 }
 
 .fullscreen-btn {
@@ -82,10 +81,10 @@ html, body {
   justify-content: center;
   width: 32px;
   height: 32px;
-  background: var(--surface-raised);
-  border: 1px solid var(--border-strong);
+  background: var(--raised);
+  border: 1px solid var(--line-strong);
   border-radius: 6px;
-  color: var(--text-muted);
+  color: var(--text-2);
   cursor: pointer;
   transition: color 0.2s, border-color 0.2s;
 }
@@ -98,7 +97,7 @@ html, body {
   position: relative;
   flex: 1;
   overflow: hidden;
-  background: #000;
+  background: var(--media-bg);
 }
 
 #canvas {
@@ -135,7 +134,7 @@ html, body {
 }
 .loader-ring .track {
   fill: none;
-  stroke: var(--border-strong);
+  stroke: var(--line-strong);
   stroke-width: 4;
 }
 .loader-ring .fill {
@@ -172,17 +171,17 @@ html, body {
 }
 
 .loader-name {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: 'Schibsted Grotesk', sans-serif;
   font-size: 1.3rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.06em;
   color: var(--text);
 }
 
 .loader-status {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Martian Mono', monospace;
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: var(--text-2);
   min-height: 1.2em;
 }
 
@@ -190,14 +189,16 @@ html, body {
 .progress-track {
   width: 220px;
   height: 3px;
-  background: var(--border-strong);
+  background: var(--line-strong);
   border-radius: 99px;
   overflow: hidden;
+  opacity: 0; /* affichée par socket-jump-loader.js */
+  transition: opacity 0.3s ease;
 }
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+  background: var(--accent);
   border-radius: 99px;
   transition: width 0.25s ease;
 }
@@ -222,26 +223,26 @@ html, body {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-line);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ef4444;
+  color: var(--danger);
   font-size: 1.3rem;
 }
 
 .error-title {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: 'Schibsted Grotesk', sans-serif;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text);
 }
 
 .error-msg {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Martian Mono', monospace;
   font-size: 0.72rem;
-  color: var(--text-muted);
+  color: var(--text-2);
   max-width: 440px;
   line-height: 1.6;
   white-space: pre-line;
@@ -253,13 +254,13 @@ html, body {
   gap: 0.5rem;
   margin-top: 0.5rem;
   padding: 0.55rem 1.1rem;
-  background: var(--surface-raised);
-  border: 1px solid var(--border-strong);
+  background: var(--raised);
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   color: var(--text);
   text-decoration: none;
   font-size: 0.875rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Martian Mono', monospace;
   transition: border-color 0.2s, color 0.2s;
 }
 .btn-back-lg:hover { border-color: var(--accent); color: var(--accent); }
