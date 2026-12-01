@@ -544,12 +544,17 @@ button {
    ========================================= */
 .contact-box {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
-  padding: 40px 24px;
+  padding: 32px 20px;
   border-radius: 20px;
   background-color: var(--contact-bg);
   color: var(--contact-text);
   border: 1px solid var(--line);
+}
+
+@media (min-width: 480px) {
+  .contact-box { padding: 40px 24px; }
 }
 
 @media (min-width: 860px) {
@@ -561,7 +566,9 @@ button {
 }
 
 .contact-title {
-  font-size: clamp(28px, 4vw, 40px);
+  font-size: clamp(24px, 4vw, 40px);
+  overflow-wrap: break-word;
+  hyphens: auto;
   line-height: 1.15;
   max-width: 18ch;
 }
@@ -573,8 +580,10 @@ button {
 
 .contact-link {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 4px 12px;
+  white-space: nowrap;
   padding: 12px 16px;
   border-radius: 10px;
   background-color: var(--contact-row);
@@ -587,8 +596,10 @@ button {
 
 .contact-link .meta {
   margin-left: auto;
-  padding-left: 24px;
+  padding-left: 12px;
   color: var(--contact-meta);
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* =========================================
