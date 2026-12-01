@@ -669,6 +669,56 @@ button {
 }
 
 /* =========================================
+   PAGE 404
+   ========================================= */
+.not-found { padding-top: 48px; }
+
+.not-found-layout {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .not-found { padding-top: 96px; }
+  .not-found-layout { grid-template-columns: 1fr 380px; gap: 64px; }
+}
+
+.not-found-title {
+  margin-top: 12px;
+  font-size: clamp(40px, 6vw, 64px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.not-found-lead {
+  margin-top: 20px;
+  font-size: 18px;
+  color: var(--text-2);
+  max-width: 44ch;
+}
+
+.topo .wire--lost {
+  stroke: var(--danger);
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+}
+
+.topo .cut path {
+  fill: none;
+  stroke: var(--danger);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.topo .lost rect {
+  fill: var(--danger-soft);
+  stroke: var(--danger-line);
+}
+
+.topo .lost text { fill: var(--danger); }
+
+/* =========================================
    APPARITION AU SCROLL (activée par JS)
    ========================================= */
 @media (prefers-reduced-motion: no-preference) {

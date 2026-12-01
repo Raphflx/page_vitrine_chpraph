@@ -106,6 +106,10 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 - Each page declares `<link rel="canonical">` with its `https://chpraph.fr/…` URL (the official host, without `www`).
 - Each page has Open Graph tags (`og:*` + `twitter:card`) with absolute URLs. Share images are 1200 × 630 in `assets/img/og/`, in PNG/JPG rather than WebP (not every social network reads WebP).
 
+## 404 page
+
+`404.html` is served by the web server for any unknown URL (`.htaccess`: `ErrorDocument 404 /404.html`, or Plesk's custom error documents). Since it can be served at any depth (`/a/b/c`), it is the only page whose links use root-absolute paths (`/assets/…`, `/#projets`); it does not work when opened directly from disk. It carries `noindex` and is not in the sitemap. `assets/js/not-found.js` shows the requested path in the diagram.
+
 ## Code rules
 
 - HTML must be semantic: `<section>`, `<article>`, `<nav>`, `<main>`, `<header>`, `<footer>`

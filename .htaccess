@@ -1,0 +1,3 @@
+# .htaccess — lu par Apache (ignoré par un serveur nginx seul)
+# Affiche la page 404 du site pour toute adresse introuvable.
+ErrorDocument 404 /404.html
