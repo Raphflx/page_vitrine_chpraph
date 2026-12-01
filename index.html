@@ -15,7 +15,9 @@
   <script>(()=>{const r=document.documentElement;let t=null;try{t=localStorage.getItem('theme')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.classList.add('js')})();</script>
 
   <title>chp.raph</title>
-  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" id="favicon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <!-- Polices -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +27,7 @@
   <link rel="stylesheet" href="assets/css/themes.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/theme-favicon.js" defer></script>
 </head>
 
 <body>

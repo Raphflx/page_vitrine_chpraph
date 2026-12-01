@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .t{fill:#0f172a;stroke:#1e293b}.i{fill:#f1f5f9}.b{stroke:#3b82f6}
+    @media (prefers-color-scheme: light){.t{fill:#fff;stroke:#e2e8f0}.i{fill:#0f172a}.b{stroke:#2563eb}}
+  </style>
+  <rect class="t" x="0.5" y="0.5" width="31" height="31" rx="7"/>
+  <path class="i" fill-rule="evenodd" d="M7 6.5h8.2a5.9 5.9 0 0 1 1.6 11.6L21.6 25.5h-4.1l-4.2-7H10.6v7H7z M10.6 9.7v5.7h4.4a2.85 2.85 0 0 0 0-5.7z"/>
+  <circle class="b" cx="25" cy="22.5" r="3" fill="none" stroke-width="2.4"/>
+</svg>

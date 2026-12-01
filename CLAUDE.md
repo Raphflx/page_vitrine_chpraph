@@ -13,7 +13,8 @@ Single-page site. Key files:
 - `index.html` — the only HTML page; all sections live here
 - `assets/css/themes.css` — CSS custom properties for every color (both themes)
 - `assets/css/style.css` — layout and component styles that consume `themes.css` variables
-- `assets/js/main.js` — all JavaScript interactions (theme toggle, nav menu, animations…)
+- `assets/js/main.js` — JavaScript interactions (theme toggle, nav menu, animations…)
+- `assets/js/theme-favicon.js` — swaps the favicon to match the theme
 
 No framework. No build step. No dependencies.
 
@@ -28,6 +29,10 @@ An inline `<script>` in `<head>`, right after the CSP meta and before any CSS, s
 :root, [data-theme="light"] { /* light mode variables */ }
 [data-theme="dark"] { /* dark mode variables */ }
 ```
+
+### Favicon
+
+The favicon follows the page theme: `assets/js/theme-favicon.js` watches `data-theme` on `<html>` and swaps `#favicon` between `favicon-light.svg` and `favicon-dark.svg` (site root). `favicon.svg` is the no-JS fallback (follows the OS theme), `favicon.ico` serves old browsers and Safari, `apple-touch-icon.png` the iOS home screen. Keep icon paths relative so `index.html` still works when opened directly.
 
 ## Mobile nav menu
 
