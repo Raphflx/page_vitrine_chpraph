@@ -67,7 +67,9 @@ Add a new project block directly in `index.html` inside `#projectsGrid`. No load
 </a>
 ```
 
-Without a link, use `<div class="project-item reveal">` instead of `<a>` and drop the `.project-link` span. Consider also adding the project as a node in the hero topology SVGs (both `.topo-wide` and `.topo-tall`).
+Pages of this site (like `games/socket-jump.html`) open in the same tab: drop `target`/`rel` and make the page link back to `index.html#projets`. External sites keep `target="_blank" rel="noopener noreferrer"`.
+
+Without a link, use `<div class="project-item reveal">` instead of `<a>` and drop the `.project-link` span. Also add the project as a node in the hero topology SVGs (both `.topo-wide` and `.topo-tall`), wrapped in `<a class="topo-link" href="…" tabindex="-1">` (a mouse shortcut; the card stays the keyboard-accessible link).
 
 ## Animations / scroll effects
 
@@ -105,6 +107,10 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 - `robots.txt` and `sitemap.xml` live at the site root. When a page is added or changes, add/update its `<url>` and `<lastmod>` in `sitemap.xml`.
 - Each page declares `<link rel="canonical">` with its `https://chpraph.fr/…` URL (the official host, without `www`).
 - Each page has Open Graph tags (`og:*` + `twitter:card`) with absolute URLs. Share images are 1200 × 630 in `assets/img/og/`, in PNG/JPG rather than WebP (not every social network reads WebP).
+
+## 404 page
+
+`404.html` is served by the web server for any unknown URL (`.htaccess`: `ErrorDocument 404 /404.html`, or Plesk's custom error documents). Since it can be served at any depth (`/a/b/c`), it is the only page whose links use root-absolute paths (`/assets/…`, `/#projets`); it does not work when opened directly from disk. It carries `noindex` and is not in the sitemap. `assets/js/not-found.js` shows the requested path in the diagram.
 
 ## Code rules
 
